@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,monospace" font-size="15">
+  <style>
+    .l{animation:in .01s steps(1,end) both}
+    @keyframes in{from{opacity:0}to{opacity:1}}
+    @keyframes blink{50%{opacity:0}}
+    .c{animation:blink 1s steps(1) infinite}
+    @media (prefers-reduced-motion:reduce){.l{animation:none}.c{animation:none}}
+  </style>
+  <rect width="880" height="380" rx="12" fill="#0d1117"/>
+  <rect width="880" height="34" rx="12" fill="#1b2029"/><rect y="22" width="880" height="12" fill="#1b2029"/>
+  <circle cx="22" cy="17" r="6" fill="#ff5f57"/><circle cx="42" cy="17" r="6" fill="#febc2e"/><circle cx="62" cy="17" r="6" fill="#28c840"/>
+  <text x="440" y="22" fill="#7d8590" font-size="13" text-anchor="middle">nixpt — zsh</text>
+  <g fill="#e6edf3">
+    <text class="l" style="animation-delay:.2s" x="24" y="68"><tspan fill="#3fb950">~</tspan> <tspan fill="#d2a8ff">❯</tspan> crush run hello.crush</text>
+    <text class="l" style="animation-delay:.9s" x="24" y="92"><tspan fill="#ff7b5c">crush/</tspan>  <tspan fill="#79c0ff">noonoo/</tspan>  <tspan fill="#56d39a">agents/</tspan>  <tspan fill="#ffd166">systems/</tspan></text>
+    <text class="l" style="animation-delay:1.1s" x="24" y="116">Hello from Crush: 4 families, no ambient authority</text>
+    <text class="l" style="animation-delay:2s" x="24" y="152"><tspan fill="#3fb950">~</tspan> <tspan fill="#d2a8ff">❯</tspan> cargo add zandbox crush-lang-sdk noonoo</text>
+    <text class="l" style="animation-delay:2.6s" x="24" y="176" fill="#7d8590">      Adding zandbox v0.2.0 to dependencies</text>
+    <text class="l" style="animation-delay:2.9s" x="24" y="200" fill="#7d8590">      Adding crush-lang-sdk v0.12.0 to dependencies</text>
+    <text class="l" style="animation-delay:3.2s" x="24" y="224" fill="#7d8590">      Adding noonoo v0.20.1 to dependencies</text>
+    <text class="l" style="animation-delay:4.1s" x="24" y="260"><tspan fill="#3fb950">~</tspan> <tspan fill="#d2a8ff">❯</tspan> mayfly hatch fix-test.json --worktree .</text>
+    <text class="l" style="animation-delay:5s" x="24" y="284" fill="#7d8590"># one task in a fresh worktree, then gone</text>
+    <text class="l" style="animation-delay:5.8s" x="24" y="320"><tspan fill="#3fb950">~</tspan> <tspan fill="#d2a8ff">❯</tspan> <tspan class="c">▌</tspan></text>
+  </g>
+  <text x="856" y="360" fill="#7d8590" font-size="13" text-anchor="end">▶ click to run hello.crush in your browser</text>
+</svg>
