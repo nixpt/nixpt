@@ -1,15 +1,17 @@
 <html><head><style>
-body { margin: 0; background: #0d1117; font-family: monospace; }
-.term { background: #0d1117; width: 800px; }
-.bar { background: #1b2029; height: 34px; border-radius: 12px 12px 0 0; }
+/* One page, both colour schemes: light-dark() picks per --dark. */
+body { margin: 0; color-scheme: light dark; background: light-dark(#f6f8fa, #0d1117); font-family: monospace; }
+.term { background: light-dark(#f6f8fa, #0d1117); width: 800px; }
+.bar { background: light-dark(#e1e4e8, #1b2029); height: 34px; border-radius: 12px 12px 0 0; }
 .dot { display: inline-block; width: 12px; height: 12px; border-radius: 6px; margin: 11px 0 0 10px; }
-.title { color: #7d8590; font-size: 13px; text-align: center; margin-top: -16px; }
-.screen { padding: 18px 24px 12px 24px; font-size: 15px; color: #e6edf3; }
+.title { color: light-dark(#59636e, #7d8590); font-size: 13px; text-align: center; margin-top: -16px; }
+.screen { padding: 18px 24px 12px 24px; font-size: 15px; color: light-dark(#1f2328, #e6edf3); }
 .ln { white-space: pre; height: 24px; }
 .gap { height: 12px; }
-.p { color: #3fb950; } .k { color: #d2a8ff; } .m { color: #7d8590; }
-.c1 { color: #ff7b5c; } .c2 { color: #79c0ff; } .c3 { color: #56d39a; } .c4 { color: #ffd166; }
-.foot { white-space: pre; color: #7d8590; font-size: 13px; padding: 4px 24px 16px 24px; text-align: right; }
+.p { color: light-dark(#1a7f37, #3fb950); } .k { color: light-dark(#8250df, #d2a8ff); } .m { color: light-dark(#59636e, #7d8590); }
+.c1 { color: light-dark(#cf222e, #ff7b5c); } .c2 { color: light-dark(#0969da, #79c0ff); } .c3 { color: light-dark(#116329, #56d39a); } .c4 { color: light-dark(#9a6700, #ffd166); }
+.cur { background: light-dark(#1f2328, #e6edf3); }
+.foot { white-space: pre; color: light-dark(#59636e, #7d8590); font-size: 13px; padding: 4px 24px 16px 24px; text-align: right; }
 </style></head><body><div class="term">
 <div class="bar"><span class="dot" style="background:#ff5f57"></span><span class="dot" style="background:#febc2e"></span><span class="dot" style="background:#28c840"></span><div class="title">nixpt — zsh</div></div>
 <div class="screen">
@@ -25,7 +27,7 @@ body { margin: 0; background: #0d1117; font-family: monospace; }
 <div class="ln"><span class="p">~</span> <span class="k">&gt;</span> mayfly hatch fix-test.json --worktree .</div>
 <div class="ln m"># one task in a fresh worktree, then gone</div>
 <div class="gap"></div>
-<div class="ln"><span class="p">~</span> <span class="k">&gt;</span> <span style="display:inline-block;width:9px;height:17px;background:#e6edf3"></span></div>
+<div class="ln"><span class="p">~</span> <span class="k">&gt;</span> <span class="cur blink"> </span></div>
 </div>
 <div class="foot">this picture was laid out and painted by noonoo  ·  click to run hello.crush in your browser</div>
 </div></body></html>
