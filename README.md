@@ -1,5 +1,7 @@
 <a href="https://crushlang.org/playground/#code=bGV0IGZsZWV0ID0gWyJjcnVzaCIsICJub29ub28iLCAiYWdlbnRzIiwgInN5c3RlbXMiXQpsZXQgZGlyID0gfG5hbWV8IG5hbWUgKyAiLyIKCmxldCBsaW5lID0gIiIKZm9yIGYgaW4gZmxlZXQgewogICAgbGluZSA9IGxpbmUgKyBkaXIoZikgKyAiICAiCn0KcHJpbnQobGluZSkKcHJpbnQoIkhlbGxvIGZyb20gQ3J1c2g6ICIgKyBsZW4oZmxlZXQpICsgIiBmYW1pbGllcywgbm8gYW1iaWVudCBhdXRob3JpdHkiKQo"><img src="session.svg" alt="A terminal session: crush run hello.crush prints the four project families; cargo add zandbox, crush-lang-sdk and noonoo; mayfly hatch" width="100%"></a>
 
+The picture above was laid out and painted by [noonoo](https://github.com/nixpt/noonoo), not a browser ([source](noonoo/)).
+
 ▶ [Run `hello.crush` in your browser](https://crushlang.org/playground/#code=bGV0IGZsZWV0ID0gWyJjcnVzaCIsICJub29ub28iLCAiYWdlbnRzIiwgInN5c3RlbXMiXQpsZXQgZGlyID0gfG5hbWV8IG5hbWUgKyAiLyIKCmxldCBsaW5lID0gIiIKZm9yIGYgaW4gZmxlZXQgewogICAgbGluZSA9IGxpbmUgKyBkaXIoZikgKyAiICAiCn0KcHJpbnQobGluZSkKcHJpbnQoIkhlbGxvIGZyb20gQ3J1c2g6ICIgKyBsZW4oZmxlZXQpICsgIiBmYW1pbGllcywgbm8gYW1iaWVudCBhdXRob3JpdHkiKQo): Crush compiled to WebAssembly, in a sandboxed page with no network. Or try the [games](https://crushlang.org/playground/#g-tictactoe), written in Crush by agents.
 
 ```text
