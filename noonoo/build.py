@@ -1,23 +1,63 @@
-"""Regenerate ../session.svg with noonoo.
+"""Regenerate ../session-light.svg and ../session-dark.svg from terminal.html.
 
-    noonoo --paint terminal.html --font DejaVuSansMono.ttf > terminal.json
-    python3 build.py terminal.json ../session.svg
+    python3 build.py [--noonoo PATH] [--font DejaVuSansMono.ttf]
 
-noonoo lays the page out and paints it (text becomes glyph outlines);
-paint2svg.py only translates its paint commands into SVG, with each terminal
-row in its own group so the rows can appear one after another.
+noonoo (built from nixpt/noonoo at the sha in NOONOO_SHA) lays the page out and
+paints it as an SVG: text becomes shared glyph outlines, so the picture needs
+no font. The page picks its colours with light-dark(), so the two pictures
+come from the one terminal.html (`--dark` is the only difference). Each text
+line is a `<g id="row-N">`; the style added here makes the session type itself
+out, row by row, and the cursor (class `blink` in the page) blinks.
+
+The output is deterministic: running this twice gives identical bytes.
 """
-import json, sys
-from paint2svg import convert
+import argparse
+import pathlib
+import subprocess
+import sys
 
-cmds = json.load(open(sys.argv[1]))
-H = int(max(c['height'] for c in cmds if c['op'] == 'fill-rect' and c['height'] < 600))
-cmds = [c for c in cmds if not (c['op'] == 'fill-rect' and c['height'] == 600)]  # the 800x600 viewport fill
-tops = [52, 76, 100, 136, 160, 184, 208, 244, 268, 304]
-delays = [.2, .9, 1.1, 2.0, 2.6, 2.9, 3.2, 4.1, 5.0, 5.8]
-css = ('.l{animation:in .01s steps(1,end) both}@keyframes in{from{opacity:0}to{opacity:1}}'
-       '@media (prefers-reduced-motion:reduce){.l{animation:none}}')
-svg = convert(cmds, 800, H, [(t - 2, t + 22, d) for t, d in zip(tops, delays)], css)
-svg = svg.replace('<defs>', f'<defs><clipPath id="win"><rect width="800" height="{H}" rx="12"/></clipPath>', 1)
-head, rest = svg.split('</defs>', 1)
-open(sys.argv[2], 'w').write(head + '</defs><g clip-path="url(#win)">' + rest.replace('</svg>', '</g></svg>'))
+NOONOO_SHA = "82b0e30"  # nixpt/noonoo main after #63 and #64
+
+# Row 0 is the window title and the last row the footer: always shown. Rows
+# 1-10 are the ten terminal lines, revealed at these times (seconds).
+DELAYS = [0.2, 0.9, 1.1, 2.0, 2.6, 2.9, 3.2, 4.1, 5.0, 5.8]
+
+HERE = pathlib.Path(__file__).resolve().parent
+
+
+def style() -> str:
+    rules = ".row{animation:in .01s steps(1,end) both}"
+    rules += "".join(
+        f"#row-{i + 1}{{animation-delay:{d}s}}" for i, d in enumerate(DELAYS)
+    )
+    rules += "#row-0,#row-11{animation:none}"
+    rules += "@keyframes in{from{opacity:0}to{opacity:1}}"
+    rules += "@media (prefers-reduced-motion:reduce){.row{animation:none}}"
+    return f"<style>{rules}</style>"
+
+
+def paint(noonoo: str, font: str, dark: bool) -> str:
+    cmd = [noonoo, "--paint-svg", str(HERE / "terminal.html"), "--font", font,
+           "--rows", "--blink", "--radius", "12"]
+    if dark:
+        cmd.append("--dark")
+    svg = subprocess.run(cmd, check=True, capture_output=True, text=True).stdout.strip()
+    rows = svg.count('class="row"')
+    if rows != len(DELAYS) + 2:
+        sys.exit(f"build.py: expected {len(DELAYS) + 2} text rows, noonoo drew {rows}")
+    head, rest = svg.split(">", 1)  # the opening <svg ...> tag
+    return head + ">" + style() + rest + "\n"
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--noonoo", default="noonoo")
+    parser.add_argument("--font", default="/usr/share/fonts/TTF/DejaVuSansMono.ttf")
+    args = parser.parse_args()
+    for name, dark in (("light", False), ("dark", True)):
+        out = HERE.parent / f"session-{name}.svg"
+        out.write_text(paint(args.noonoo, args.font, dark))
+        print(f"{out.name}: {out.stat().st_size} bytes")
+
+
+main()
